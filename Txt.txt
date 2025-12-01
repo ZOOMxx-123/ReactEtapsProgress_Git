@@ -1,0 +1,86 @@
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  return (
+    <div className="App">
+      <EtapBox />
+      <EtapBox />
+    </div>
+  );
+}
+
+const EtapBox = () => {
+  const [Etap, setEtap] = useState(1);
+
+  // Messages pour chaque étape
+  const messages = [
+    "Apprendre React ⚛️",
+    "Réaliser un projet React 💼", 
+    "Passer l'exam React 🤑"
+  ];
+
+  // Fonction pour passer à l'étape suivante (avec boucle)
+  const nextEtap = () => {
+    if (Etap < messages.length) {
+      setEtap(Etap + 1);
+    } else {
+      // Si on est à la dernière étape, on retourne à la première
+      setEtap(1);
+    }
+  };
+
+  // Fonction pour revenir à l'étape précédente (avec boucle)
+  const prevEtap = () => {
+    if (Etap > 1) {
+      setEtap(Etap - 1);
+    } else {
+      // Si on est à la première étape, on va à la dernière
+      setEtap(messages.length);
+    }
+  };
+
+  return (
+    <div className="body">
+      {/* Numéros des étapes */}
+      <div className="numbers">
+        {messages.map((_, index) => (
+          <div 
+            key={index} 
+            className={`number ${Etap >= index + 1 ? 'active' : ''}`}
+          >
+            {index + 1}
+          </div>
+        ))}
+      </div>
+      
+      {/* Message de l'étape actuelle */}
+      <div className="message">
+        Étape {Etap}: {messages[Etap - 1]}
+      </div>
+      
+      {/* Boutons de navigation */}
+      <div className="buttons">
+        <button 
+          onClick={prevEtap}
+          style={{backgroundColor: "#7950f2"}}
+        >
+          Précédent
+        </button>
+        <button 
+          onClick={nextEtap}
+          style={{backgroundColor: "#7950f2"}}
+        >
+          Suivant
+        </button>
+      </div>
+      
+      {/* Message de droit d'utilisation */}
+      <div className="usage-rights">
+        Droit d'utilisation - Application React
+      </div>
+    </div>
+  );
+};
+
+export default App;
